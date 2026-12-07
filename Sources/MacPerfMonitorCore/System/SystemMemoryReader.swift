@@ -39,6 +39,12 @@ public struct SystemMemoryReader: Sendable {
 
     private static let cachedTotalRAM = Sysctl.integer("hw.memsize", as: UInt64.self) ?? 0
 
+    // HOST_VM_INFO64_REV1_COUNT: offsetof(vm_statistics64_data_t, swapped_count) / sizeof(integer_t)
+    static let vmInfo64Rev1Count = mach_msg_type_number_t(
+        MemoryLayout<vm_statistics64_data_t>.offset(of: \.swapped_count)!
+            / MemoryLayout<integer_t>.stride
+    )
+
     /// Kernel page size in bytes (16384 on Apple Silicon). Never hardcoded.
     public var pageSize: UInt64 {
         Self.cachedPageSize
@@ -52,9 +58,10 @@ public struct SystemMemoryReader: Sendable {
     /// Read `vm_statistics64` and convert page counts to bytes.
     public func sampleVM() -> VMStatistics? {
         var stats = vm_statistics64_data_t()
-        var count = mach_msg_type_number_t(
-            MemoryLayout<vm_statistics64_data_t>.stride / MemoryLayout<integer_t>.stride
-        )
+        // ask for HOST_VM_INFO64_REV1_COUNT, which covers every field read below.
+        // the full struct grows with each SDK (104 integer_t in the 27.2 SDK), and
+        // an older kernel logs a memory-corruption warning on each oversized call
+        var count = Self.vmInfo64Rev1Count
         let kr = withUnsafeMutablePointer(to: &stats) { ptr -> kern_return_t in
             ptr.withMemoryRebound(to: integer_t.self, capacity: Int(count)) { raw in
                 host_statistics64(mach_host_self(), HOST_VM_INFO64, raw, &count)
