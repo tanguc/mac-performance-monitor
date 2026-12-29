@@ -774,9 +774,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
         didTearDownForQuit = true
         combinedStatusItem?.tearDownForQuit()
         AppLog.ui.notice("quit: menu bar item removed; terminating")
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+        // A timer, not the main queue: `terminateIfNothingLeftToDo` runs in a block
+        // of that queue, and AppKit waits for the reply inside it, so a reply
+        // queued there never ran and the app hung half quit.
+        let reply = Timer(timeInterval: 0.2, repeats: false) { _ in
             MainActor.assumeIsolated { NSApp.reply(toApplicationShouldTerminate: true) }
         }
+        RunLoop.main.add(reply, forMode: .common)
+        RunLoop.main.add(reply, forMode: .modalPanel)
         return .terminateLater
     }
 

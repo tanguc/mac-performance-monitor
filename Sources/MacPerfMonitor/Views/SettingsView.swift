@@ -220,9 +220,15 @@ private struct MenuBarDockSettingsView: View {
         Form {
             Section {
                 Toggle("Show in the menu bar", isOn: $components.menuBarItem)
-                caption(
-                    "The read-out sits near the clock, and clicking it opens the panel. With it off, \(AppInfo.displayName) keeps monitoring and recording; open its window again from the Dock, Spotlight or Launchpad."
-                )
+                if components.historyLogging {
+                    caption(
+                        "The read-out sits near the clock, and clicking it opens the panel. With it off, \(AppInfo.displayName) keeps monitoring and recording; open its window again from the Dock, Spotlight or Launchpad."
+                    )
+                } else {
+                    caption(
+                        "The read-out sits near the clock, and clicking it opens the panel."
+                    )
+                }
                 if !components.menuBarItem && !components.historyLogging {
                     caption(
                         "With the menu bar item and history recording both off, closing the window quits \(AppInfo.displayName)."

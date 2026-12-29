@@ -91887,6 +91887,42 @@
         }
       }
     },
+    "The read-out sits near the clock, and clicking it opens the panel." : {
+      "comment" : "SettingsView",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Anzeige sitzt in der Nähe der Uhr, ein Klick öffnet das Panel."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The read-out sits near the clock, and clicking it opens the panel."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le relevé se place près de l’horloge, et un clic ouvre le panneau."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "读数显示在时钟附近，点按即可打开面板。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Индикатор находится рядом с часами, и нажатие на него открывает панель."
+          }
+        }
+      }
+    },
     "The read-out sits near the clock, and clicking it opens the panel. With it off, %@ keeps monitoring and recording; open its window again from the Dock, Spotlight or Launchpad." : {
       "comment" : "SettingsView",
       "extractionState" : "manual",
